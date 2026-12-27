@@ -3,30 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MTG Tournament Manager</title>
-    <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #0B1215; color: #fff; text-align: center; padding-bottom: 50px; }
-        .container { max-width: 800px; margin: auto; padding: 20px; }
-        .card { background: #020D19; padding: 20px; border-radius: 12px; margin: 15px 0; border: 1px solid #444; }
-        input { padding: 10px; margin: 5px; background: #011222; border: 1px solid #555; color: #fff; border-radius: 4px; }
-        button { padding: 10px 20px; border: none; color: white; cursor: pointer; border-radius: 5px; font-weight: bold; margin: 5px; }
-        .btn-primary { background: #2980b9; }
-        .btn-success { background: #27ae60; }
-        .btn-danger { background: #c0392b; }
-        .btn-special { background: #8e44ad; }
-        .roleta { font-size: 48px; font-weight: bold; color: #f1c40f; margin: 15px 0; height: 60px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { padding: 12px; border-bottom: 1px solid #444; }
-        th { background: #3d3d3d; }
-        .bye-alert { color: #f1c40f; padding: 10px; font-weight: bold; }
-        .hidden { display: none; }
-    </style>
+    <title>Torneiozin dos Guri</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
-        <h1>Magic The Gathering Manager</h1>
-        <button class="btn-danger" onclick="resetarCampeonato()" style="font-size: 0.8em; padding: 5px 10px;">Resetar Tudo</button>
-
+        <h1>Torneiozin dos Guri</h1>
+        
         <!-- ETAPA 1: CADASTRO -->
         <div id="etapa1" class="card">
             <h3>Jogadores (Limite 8)</h3>
@@ -37,17 +23,18 @@
             <button class="btn-primary" onclick="addInput()">+ Jogador</button>
             <button class="btn-success" onclick="iniciarCampeonato()">Começar Torneio</button>
         </div>
-
+        <br><br>
+        <button class="btn-danger" onclick="resetarCampeonato()">Resetar Tudo</button>
         <!-- ETAPA 2: TORNEIO -->
         <div id="etapa2" class="hidden">
             <div class="card">
                 <h3>Sorteio de Deck</h3>
                 <label>Quantidade de Decks: </label>
-                <input type="number" id="qtdDecks" value="30" min="1" style="width: 60px; text-align: center;">
+                <input type="number" id="qtdDecks" value="30" min="1">
                 <div class="roleta" id="displayRoleta">?</div>
                 <button class="btn-special" onclick="girarRoleta()">Girar Roleta</button>
             </div>
-
+            
             <div class="card">
                 <h3>Confrontos da Rodada</h3>
                 <div id="statusFim"></div>
@@ -67,13 +54,13 @@
             </div>
         </div>
     </div>
-
+    
     <script>
         let jogadores = [];
         let historico = [];
         let confrontosAtuais = [];
         let byeAtual = null;
-
+        
         function addInput() {
             const inputs = document.querySelectorAll('.nome-jogador');
             if (inputs.length < 8) {
@@ -220,8 +207,7 @@
                     display.style.color = "#2ecc71";
                 }
             }, 80);
-        }
-
+        }        
         function resetarCampeonato() {
             if (confirm("Deseja resetar tudo?")) location.reload();
         }

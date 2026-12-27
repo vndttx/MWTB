@@ -1,0 +1,154 @@
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("https://exemplo.com/fonts/GoogleSansFlex.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+.card-title {
+  font-family: "Planewalker", "Cinzel", Georgia, serif;
+}
+
+:root {
+  --bg: #0B1215;
+  --surface: #011222;
+  --line: #193F4A;
+  --text: #EFEFEF;
+  --muted: #9B97B0;
+  --accent: #FCF6C8;
+  --accent-hover: #FCF6CD;
+  --border: #193f4a;
+  --btn1: #248394;
+  --btn2: #1C5400;
+  --btn3: #903242;
+  --font: "Cinzel", "Google Sans Flex", "Segoe UI";
+  --font-mono: 'Noto Sans Mono';
+  color-scheme: dark;
+}
+
+body {
+    font-family: var(--font);
+    font-size: 16px;
+    background: var(--bg);
+    color:var(--text);
+    text-align: center;
+    padding-bottom: 50px;
+    font-weight: bold;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px
+}
+.card {
+    background: var(--bg);
+    padding: 2rem;
+    border-radius: 2rem;
+    margin: 15px 0;
+    border: 4px double var(--border);
+    border-right-color: var(--bg);
+    border-top-color: var(--bg);
+}
+
+input {
+    font-family: var(--font);
+    padding: 10px;
+    margin: 5px;
+    background: var(--bg);
+    border: 2px double var(--line);
+    color: var(--accent);
+    border-radius: 0.4rem;
+}
+
+input:focus { 
+    outline:auto;
+    border-radius: 0.4rem;
+    box-shadow: 0 0 10px var(--btn1);
+    animation-duration: 500ms;
+}
+
+button {
+    font-family: var(--font);
+    padding: 12px 20px;
+    height: 2.4rem;
+    width: 11rem;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 0.3rem;
+    margin: 0.3rem;
+}
+
+.btn-primary {
+    background: var(--btn1);
+    height: 2.4rem;
+    width: 11rem;
+    align-content: center;
+    justify-content: center;
+}
+.btn-primary:hover {
+    align-content: center;
+    justify-content: center;
+    height: 2.6rem;
+    width: 12.4rem;
+    background-color: var(--btn1);
+    font: var(--font);
+    font-weight: bolder;
+    color: var(--text);
+    transition-duration: 0.75s;
+}
+
+.btn-success {
+    background: var(--btn2);
+    height: 2.4rem;
+    width: 11rem;
+}
+.btn-success:hover {
+    align-content: center;
+    justify-content: center;
+    height: 2.6rem;
+    width: 12.4rem;
+    background-color: var(--btn2);
+    font: var(--font);
+    font-weight: bolder;
+    color: var(--text);
+    transition-duration: 0.75s;
+}
+
+.btn-danger {
+    background: var(--btn3);
+    height: 2.2rem;
+    font-size: 0.8em;
+    padding: 5px 10px;
+}
+.btn-special {
+    background: #8e44ad;
+}
+.roleta {
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--accent-hover);
+    margin: 15px 0;
+    height: 60px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--bg);
+}
+th {
+    background: var(--bg);
+}
+.bye-alert {
+    color: var(--accent);
+    padding: 10px;
+    font-weight: bold;
+}
+.hidden {
+    display: none;
+}
