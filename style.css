@@ -71,13 +71,18 @@ input:focus {
 button {
     font-family: var(--font);
     padding: 12px 20px;
-    height: 2.4rem;
-    width: 11rem;
+    min-height: 2.4rem;
+    min-width: 11rem;
+    width:fit-content;
     border: none;
     color: white;
     cursor: pointer;
     border-radius: 0.3rem;
     margin: 0.3rem;
+}
+
+#btnSortear {
+    width: max-content
 }
 
 .btn-primary {
@@ -122,9 +127,28 @@ button {
     font-size: 0.8em;
     padding: 5px 10px;
 }
+.btn-danger:hover {
+    background: var(--btn3);
+    height: 2.2rem;
+    font-size: 0.8em;
+    padding: 5px 10px;
+    font: var(--font);
+    font-weight: bolder;
+    color: var(--text);
+    transition-duration: 0.75s;
+}
+
 .btn-special {
     background: #8e44ad;
 }
+.btn-special:hover {
+    background: #8e44ad;
+    font: var(--font);
+    font-weight: bolder;
+    color: var(--text);
+    transition-duration: 0.75s;
+}
+
 .roleta {
     font-size: 48px;
     font-weight: bold;
