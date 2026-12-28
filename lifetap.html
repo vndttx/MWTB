@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcador de vida</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Marcadores de vida - Commander</h1>
+        <h3>Insira o número de jogadores (Máximo 8)</h3>
+        <div id="controles-jogadores">
+        <input type="number" id="qtd-jogadores" min="1" max="8" placeholder="Nº de jogadores" oninput="gerarJogadores()">
+        </div>
+
+<div id="jogadores"></div>
+
+    </div>
+    <script>
+        let vidaCmd = 20
+        
+        function addInput() {
+            const inputs = document.querySelectorAll('.nome-jogador');
+            if (inputs.length < 8) {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'nome-jogador';
+                input.placeholder = 'Jogador ' + (inputs.length + 1);
+                document.getElementById('inputs').appendChild(input);
+            }
+        }
+        function changeLife(delta) {
+            vidaTotal += delta;
+            document.getElementById('life-value').textContent = vidaTotal;
+        }
+
+        let vidaTotal = [];
+        const VIDA_INICIAL = 40;
+        const letras = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+        function gerarJogadores() {
+        const input = document.getElementById('qtd-jogadores');
+        const qtd = parseInt(input.value, 10);
+        const container = document.getElementById('jogadores');
+
+        container.innerHTML = '';
+        vidaTotal = [];
+
+        if (isNaN(qtd) || qtd < 3 || qtd > 8) return;
+
+        for (let i = 0; i < qtd; i++) {
+            vidaTotal[i] = VIDA_INICIAL;
+
+            const card = document.createElement('div');
+            card.className = 'jogador-card';
+            card.style.setProperty('--progresso', '100%');
+
+            card.innerHTML = `
+            <div class="jogador-anel">
+                <div class="jogador-conteudo">
+                <div class="jogador-letra">${letras[i]}</div>
+                <div class="jogador-botoes">
+                    <button class="minus_life" onclick="changeLife(${i}, -1)">-</button>
+                    <button class="plus_life" onclick="changeLife(${i}, 1)">+</button>
+                </div>
+                </div>
+            </div>
+            `;
+
+            container.appendChild(card);
+        }
+        }
+
+        function changeLife(indice, delta) {
+        vidaTotal[indice] += delta;
+        const percentual = Math.max(0, Math.min(100, (vidaTotal[indice] / VIDA_INICIAL) * 100));
+        const cards = document.querySelectorAll('.jogador-card');
+        cards[indice].style.setProperty('--progresso', `${percentual}%`);
+        }
+
+        function danoCmd () {
+            const vidaCmd = 20;
+        } 
+    </script>
+</body>
