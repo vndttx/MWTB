@@ -22,6 +22,7 @@
   --btn1: #248394;
   --btn2: #1C5400;
   --btn3: #903242;
+  --btn4: #8E44AD;
   --font: "Cinzel", "Google Sans Flex", "Segoe UI";
   --font-mono: 'Noto Sans Mono';
   color-scheme: dark;
@@ -35,6 +36,10 @@ body {
     text-align: center;
     padding-bottom: 50px;
     font-weight: bold;
+}
+
+.menu {
+    display: flex;
 }
 .container {
     max-width: 800px;
@@ -139,10 +144,10 @@ button {
 }
 
 .btn-special {
-    background: #8e44ad;
+    background: var(--btn4);
 }
 .btn-special:hover {
-    background: #8e44ad;
+    background: var(--btn4);
     font: var(--font);
     font-weight: bolder;
     color: var(--text);

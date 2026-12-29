@@ -7,19 +7,21 @@
     <link rel="stylesheet" href="style2.css">
 </head>
 <body>
+    <div class="menu">
+        <div class="lado-esq">
+            <a href="./index.html">Início</a>
+        </div>
+    </div>
     <div class="container">
         <h1>Marcadores de vida - Commander</h1>
         <h3>Insira o número de jogadores (Máximo 8)</h3>
         <div id="controles-jogadores">
         <input type="number" id="qtd-jogadores" min="1" max="8" placeholder="Nº de jogadores" oninput="gerarJogadores()">
         </div>
-
-<div id="jogadores"></div>
+        <div id="jogadores"></div>
 
     </div>
-    <script>
-        let vidaCmd = 20
-        
+    <script> 
         function addInput() {
             const inputs = document.querySelectorAll('.nome-jogador');
             if (inputs.length < 8) {
@@ -37,50 +39,45 @@
 
         let vidaTotal = [];
         const VIDA_INICIAL = 40;
+        
         const letras = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-
         function gerarJogadores() {
-        const input = document.getElementById('qtd-jogadores');
-        const qtd = parseInt(input.value, 10);
-        const container = document.getElementById('jogadores');
+            const input = document.getElementById('qtd-jogadores');
+            const qtd = parseInt(input.value, 10);
+            const container = document.getElementById('jogadores');
 
-        container.innerHTML = '';
-        vidaTotal = [];
+            container.innerHTML = '';
+            vidaTotal = [];
 
-        if (isNaN(qtd) || qtd < 3 || qtd > 8) return;
+            if (isNaN(qtd) || qtd < 3 || qtd > 8) return;
 
-        for (let i = 0; i < qtd; i++) {
-            vidaTotal[i] = VIDA_INICIAL;
+            for (let i = 0; i < qtd; i++) {
+                vidaTotal[i] = VIDA_INICIAL;
 
-            const card = document.createElement('div');
-            card.className = 'jogador-card';
-            card.style.setProperty('--progresso', '100%');
-
-            card.innerHTML = `
-            <div class="jogador-anel">
-                <div class="jogador-conteudo">
-                <div class="jogador-letra">${letras[i]}</div>
-                <div class="jogador-botoes">
-                    <button class="minus_life" onclick="changeLife(${i}, -1)">-</button>
-                    <button class="plus_life" onclick="changeLife(${i}, 1)">+</button>
+                const card = document.createElement('div');
+                card.className = 'jogador_card';
+                card.innerHTML = `
+                <div class="jogador_info">
+                    <div class="jogador_conteudo">
+                    <div class="jogador_letra">${letras[i]}</div>
+                    <div class="jogador_vida">${vidaTotal[i]}</div>
+                    <div class="vida_botoes">
+                        <button class="minus_life" onclick="changeLife(${i}, -1)">-</button>
+                        <button class="plus_life" onclick="changeLife(${i}, 1)">+</button>
+                    </div>
+                    </div>
                 </div>
-                </div>
-            </div>
-            `;
+                `;
 
-            container.appendChild(card);
-        }
+                container.appendChild(card);
+            }
         }
 
         function changeLife(indice, delta) {
-        vidaTotal[indice] += delta;
-        const percentual = Math.max(0, Math.min(100, (vidaTotal[indice] / VIDA_INICIAL) * 100));
-        const cards = document.querySelectorAll('.jogador-card');
-        cards[indice].style.setProperty('--progresso', `${percentual}%`);
+            vidaTotal[indice] += delta;
+            const cards = document.querySelectorAll('.jogador_card');
+            const vidaJogador = cards[indice].querySelector('.jogador_vida');
+            vidaJogador.textContent = vidaTotal[indice];
         }
-
-        function danoCmd () {
-            const vidaCmd = 20;
-        } 
     </script>
 </body>
