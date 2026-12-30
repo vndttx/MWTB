@@ -23,24 +23,27 @@
   --btn2: #1C5400;
   --btn3: #903242;
   --btn4: #8E44AD;
-  --font: "Cinzel", "Google Sans Flex", "Segoe UI";
-  --font-mono: 'Noto Sans Mono';
+  --font: "Cinzel", "Google Sans Flex", "Segoe UI", sans-serif;
+  --font-mono: 'Noto Sans Mono', monospace;
   color-scheme: dark;
 }
 
 body {
     font-family: var(--font);
-    font-size: 16px;
+    font-size: 1rem;
     background: var(--bg);
     color:var(--text);
     text-align: center;
-    padding-bottom: 50px;
+    padding-bottom: 5rem;
     font-weight: bold;
 }
 
 .menu {
     display: flex;
+    position: fixed;
+    font-family: 'Google Sans Flex';
 }
+
 .container {
     max-width: 800px;
     margin: auto;

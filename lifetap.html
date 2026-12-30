@@ -32,13 +32,10 @@
                 document.getElementById('inputs').appendChild(input);
             }
         }
-        function changeLife(delta) {
-            vidaTotal += delta;
-            document.getElementById('life-value').textContent = vidaTotal;
-        }
 
         let vidaTotal = [];
         const VIDA_INICIAL = 40;
+        const VIDA_CMD = 20;
         
         const letras = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
         function gerarJogadores() {
@@ -48,23 +45,27 @@
 
             container.innerHTML = '';
             vidaTotal = [];
+            vidaCMD = [];
 
             if (isNaN(qtd) || qtd < 3 || qtd > 8) return;
 
             for (let i = 0; i < qtd; i++) {
                 vidaTotal[i] = VIDA_INICIAL;
+                vidaCMD[i] = VIDA_CMD;
 
                 const card = document.createElement('div');
-                card.className = 'jogador_card';
+                card.className = 'jogador-card';
                 card.innerHTML = `
                 <div class="jogador_info">
                     <div class="jogador_conteudo">
                     <div class="jogador_letra">${letras[i]}</div>
-                    <div class="jogador_vida">${vidaTotal[i]}</div>
+                    <div class="jogador-vida">${vidaTotal[i]}</div>
+                    <div class="jogador-vidaCMD" onclick="changeCMDLife(${i})">${vidaCMD[i]}</div>
                     <div class="vida_botoes">
                         <button class="minus_life" onclick="changeLife(${i}, -1)">-</button>
                         <button class="plus_life" onclick="changeLife(${i}, 1)">+</button>
                     </div>
+
                     </div>
                 </div>
                 `;
@@ -75,9 +76,19 @@
 
         function changeLife(indice, delta) {
             vidaTotal[indice] += delta;
-            const cards = document.querySelectorAll('.jogador_card');
-            const vidaJogador = cards[indice].querySelector('.jogador_vida');
+            const cards = document.querySelectorAll('.jogador-card');
+            const vidaJogador = cards[indice].querySelector('.jogador-vida');
             vidaJogador.textContent = vidaTotal[indice];
         }
+
+        function changeCMDLife(indice) {
+            vidaCMD[indice] -= 1;
+            const cards = document.querySelectorAll('.jogador-card');
+            const vidaJogadorCMD = cards[indice].querySelector('.jogador-vidaCMD');
+            vidaJogadorCMD.textContent = vidaCMD[indice];
+
+            changeLife(indice, -1);
+        }
+        
     </script>
 </body>

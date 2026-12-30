@@ -3,8 +3,9 @@
 }
 
 :root {
-  --primary: #011222;
+  --primary: #050505;
   --secondary: #011222;
+  --highlight: #133A41;
   --line: #193F4A;
   --text: #EFEFEF;
   --text2: #FCF6C8;
@@ -12,9 +13,8 @@
   --border1: #193f4A;
   --btn1: #1C5400;
   --btn2: #903242;
-  --btn3: #248394;
-  --font: "Cinzel", "Google Sans Flex", "Segoe UI";
-  --font-mono: 'Noto Sans Mono';
+  --font: "Cinzel", "Google Sans Flex", "Segoe UI", sans-serif;
+  --font-mono: 'Noto Sans Mono', monospace;
   color-scheme: dark;
 }
 
@@ -37,6 +37,7 @@ body {
 
 .menu {
     display: flex;
+    position: fixed;
 }
 /*.card {
     background: var(--primary);
@@ -106,28 +107,9 @@ button:hover {
     border-color: var(--btn1);
 }
 
-
-/*.btn_cmd_dmg {
-    background: var(--btn1);
-    height: 2.4rem;
-    width: 11rem;
-    align-content: center;
-    justify-content: center;
-}
-.btn_cmd_dmg:hover {
-    align-content: center;
-    justify-content: center;
-    height: 2.6rem;
-    width: 12.4rem;
-    background-color: var(--btn2);
-    font: var(--font);
-    font-weight: bolder;
-    color: var(--text);
-    transition-duration: 0.75s;
-}*/
-
 #jogadores {
     display:inline-flex;
+    box-shadow:initial;
     flex-wrap:wrap;
     gap: 0.5rem;
     margin-top: 1.5rem;
@@ -137,12 +119,24 @@ button:hover {
     background-color: var(--secondary);
     border: 0.1rem groove;
     border-radius: 0.5rem;
-    border-color: #EFEFEF;
+    border-color: var(--highlight);
     padding: 1.6rem;
     align-items: center;
     margin: 1rem;
 }
 
-.jogador_vida {
-    margin:0.5rem
+.jogador-vidaCMD {
+    color: var(--btn2);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s ease;
+}
+
+.jogador-vida, .jogador-letra {
+    font-size: 1.25rem;
+    padding: 1rem;
+}
+
+.jogador-vidaCMD:active {
+    transform: scale(0.9);
 }
