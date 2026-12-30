@@ -1,69 +1,67 @@
-@font-face {
-  font-family: "Google Sans Flex";
-  src: url("https://exemplo.com/fonts/GoogleSansFlex.woff2") format("woff2");
-  font-weight: 1 1000;
-  font-style: normal;
-  font-display: swap;
-}
-
-.card-title {
-  font-family: "Planewalker", "Cinzel", Georgia, serif;
-}
-
 :root {
-  --bg: #0B1215;
-  --surface: #011222;
+  --primary: #0B1215;
+  --secondary: #011222;
+  --highlight: #193F4A;
   --line: #193F4A;
   --text: #EFEFEF;
   --muted: #9B97B0;
   --accent: #FCF6C8;
-  --accent-hover: #FCF6CD;
-  --border: #193f4a;
   --btn1: #248394;
-  --btn2: #1C5400;
-  --btn3: #903242;
+  --btn2: #3F9614;
+  --btn3: #B9233C;
   --btn4: #8E44AD;
   --font: "Cinzel", "Google Sans Flex", "Segoe UI", sans-serif;
   --font-mono: 'Noto Sans Mono', monospace;
   color-scheme: dark;
 }
 
+* {
+    font-family: "Cinzel", "Google Sans Flex", "Segoe UI", sans-serif;
+}
+
+.menu {
+    display: flex;
+    position: fixed;
+    font-family: 'Google Sans Flex', sans-serif;
+}
+
 body {
+    background-color: var(--primary);
     font-family: var(--font);
     font-size: 1rem;
-    background: var(--bg);
     color:var(--text);
     text-align: center;
     padding-bottom: 5rem;
     font-weight: bold;
 }
 
-.menu {
-    display: flex;
-    position: fixed;
-    font-family: 'Google Sans Flex';
+.container {
+    max-width: 60rem;
+    margin: auto;
+    padding: 2rem
 }
 
-.container {
-    max-width: 800px;
-    margin: auto;
-    padding: 20px
-}
 .card {
-    background: var(--bg);
+    background-color: var(--secondary);
     padding: 2rem;
     border-radius: 2rem;
     margin: 15px 0;
-    border: 4px double var(--border);
-    border-right-color: var(--bg);
-    border-top-color: var(--bg);
+    border: 4px double var(--highlight);
+    border-right-color: var(--primary);
+    border-top-color: var(--primary);
 }
+
+.card.button {
+    margin: 2rem;
+    padding: 2rem;
+}
+
 
 input {
     font-family: var(--font);
     padding: 10px;
     margin: 5px;
-    background: var(--bg);
+    background: var(--primary);
     border: 2px double var(--line);
     color: var(--accent);
     border-radius: 0.4rem;
@@ -81,52 +79,30 @@ button {
     padding: 12px 20px;
     min-height: 2.4rem;
     min-width: 11rem;
-    width:fit-content;
+    height: fit-content;
     border: none;
-    color: white;
+    color: var(--text);
     cursor: pointer;
     border-radius: 0.3rem;
-    margin: 0.3rem;
+    margin: 0.6rem;
+    padding: 0.3rem;
 }
 
-#btnSortear {
-    width: max-content
-}
-
-.btn-primary {
-    background: var(--btn1);
-    height: 2.4rem;
-    width: 11rem;
-    align-content: center;
-    justify-content: center;
-}
-.btn-primary:hover {
-    align-content: center;
-    justify-content: center;
-    height: 2.6rem;
-    width: 12.4rem;
-    background-color: var(--btn1);
-    font: var(--font);
-    font-weight: bolder;
+.btn-primary:hover, .btn-success:hover, .btn-special:hover, .btn-confronto:hover {
+    max-height: 1rem;
+    font-size: 0.9rem;
     color: var(--text);
+    padding: 0.4rem;
     transition-duration: 0.75s;
 }
 
-.btn-success {
-    background: var(--btn2);
-    height: 2.4rem;
-    width: 11rem;
-}
-.btn-success:hover {
-    align-content: center;
-    justify-content: center;
-    height: 2.6rem;
-    width: 12.4rem;
+.btn-confronto {
     background-color: var(--btn2);
-    font: var(--font);
-    font-weight: bolder;
-    color: var(--text);
-    transition-duration: 0.75s;
+}
+
+#btnSortear:hover{
+    font-size: 0.9rem;
+    padding: 0.4rem;
 }
 
 .btn-danger {
@@ -146,13 +122,8 @@ button {
     transition-duration: 0.75s;
 }
 
-.btn-special {
-    background: var(--btn4);
-}
-.btn-special:hover {
-    background: var(--btn4);
-    font: var(--font);
-    font-weight: bolder;
+.btn-roleta:hover {
+    font-size: 0.9rem;
     color: var(--text);
     transition-duration: 0.75s;
 }
@@ -160,21 +131,27 @@ button {
 .roleta {
     font-size: 48px;
     font-weight: bold;
-    color: var(--accent-hover);
+    color: var(--accent);
     margin: 15px 0;
     height: 60px;
 }
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 20px;
-}
-th, td {
-    padding: 12px;
-    border-bottom: 1px solid var(--bg);
+    margin-top: 2rem;
 }
 th {
-    background: var(--bg);
+    padding: 1rem;
+    border-radius: 5rem;
+    border-top: 0.2rem solid var(--accent);
+}
+td {
+    padding: 1rem;
+    border-top: none;
+}
+tbody {
+    color: var(--text); 
+    border-bottom:groove
 }
 .bye-alert {
     color: var(--accent);
